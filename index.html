@@ -5,7 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HASHIM CPM STORE ⚜️</title>
-<meta name="description" content="HASHIM CPM STORE - Premium Car Parking Multiplayer cars, accounts, cash, coins and services.">
+<meta name="description" content="HASHIM CPM STORE - Premium CPM marketplace.">
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -36,10 +37,25 @@ section{padding:45px 6%}
 .info p{color:#aaa;font-size:13px;line-height:1.6}
 .price{color:#d8ad55;font-weight:bold;margin-top:15px}
 .order{display:block;text-align:center;background:#d8ad55;color:#111;padding:11px;margin-top:15px;text-decoration:none;border-radius:5px;font-weight:bold}
+
+/* PAYMENT SECTION */
+.payment-box{max-width:520px;margin:auto;background:#151515;border:1px solid #554326;border-radius:12px;padding:25px}
+.payment-title{text-align:center;color:#d8ad55;font-size:25px;margin-bottom:22px}
+.payment-label{color:#999;font-size:12px;margin-top:15px}
+.payment-value{font-size:18px;font-weight:bold;margin-top:7px;word-break:break-word}
+.copy-btn,.upload-btn,.submit-btn{width:100%;padding:13px;border:0;border-radius:5px;font-weight:bold;cursor:pointer;margin-top:13px}
+.copy-btn{background:#d8ad55;color:#111}
+.upload-btn{background:#252525;color:#d8ad55;border:1px solid #66502d}
+.submit-btn{background:#d8ad55;color:#111}
+#proof{display:none}
+#fileName{color:#aaa;font-size:12px;margin-top:10px;text-align:center}
+.payment-note{color:#888;font-size:12px;line-height:1.6;text-align:center;margin-top:17px}
+
 footer{text-align:center;padding:35px 15px;border-top:1px solid #30291f;color:#888;line-height:2}
 footer b{color:#d8ad55}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -73,7 +89,6 @@ footer b{color:#d8ad55}
 
 <div class="products" id="products">
 
-<!-- NEW CAR PRODUCT -->
 <div class="card" data-category="Cars">
 <div class="photo">
 <img src="copy_8780AE11-82D4-43E8-8061-3730F7826C8F.jpeg" alt="1/1 Reborn With Back Antenna">
@@ -92,7 +107,7 @@ footer b{color:#d8ad55}
 <h3>CPM Cars</h3>
 <p>Explore available cars and exclusive offers.</p>
 <div class="price">Contact for price</div>
-<a class="order" href="https://wa.me/923325493714?text=Hello%20Hashim%2069%20Seller%2C%20I%20am%20interested%20in%20CPM%20Cars.">ORDER NOW</a>
+<a class="order" href="https://wa.me/923325493714?text=Hello%2C%20I%20am%20interested%20in%20CPM%20Cars.">ORDER NOW</a>
 </div>
 </div>
 
@@ -139,6 +154,46 @@ footer b{color:#d8ad55}
 </div>
 </section>
 
+<!-- EASYPAISA PAYMENT -->
+<section id="payment">
+<div class="heading">
+<h2>EASYPAISA PAYMENT</h2>
+<p>Pay directly to our EasyPaisa account.</p>
+</div>
+
+<div class="payment-box">
+<div class="payment-title">⚜️ SECURE PAYMENT ⚜️</div>
+
+<div class="payment-label">ACCOUNT NAME</div>
+<div class="payment-value">Muhammad Atiq</div>
+
+<div class="payment-label">EASYPAISA NUMBER</div>
+<div class="payment-value" id="accountNumber">03219870098</div>
+
+<button class="copy-btn" onclick="copyNumber()">COPY NUMBER</button>
+
+<div class="payment-label">AFTER MAKING PAYMENT</div>
+<p style="color:#aaa;font-size:13px;line-height:1.6;margin-top:8px">
+Select your EasyPaisa payment screenshot below and send it to us on WhatsApp.
+</p>
+
+<input type="file" id="proof" accept="image/*" onchange="showFile()">
+
+<label for="proof" class="upload-btn" style="display:block;text-align:center">
+UPLOAD PAYMENT PROOF
+</label>
+
+<div id="fileName">No screenshot selected</div>
+
+<button class="submit-btn" onclick="submitProof()">SUBMIT PAYMENT PROOF →</button>
+
+<p class="payment-note">
+Please make sure your payment is completed before submitting proof.
+Payment will be confirmed manually by our team.
+</p>
+</div>
+</section>
+
 <section id="contact">
 <div class="heading">
 <h2>CONTACT US</h2>
@@ -170,6 +225,55 @@ document.querySelectorAll('.card').forEach(card=>{
 let match=selected==='All'||card.dataset.category===selected;
 card.style.display=match&&card.innerText.toLowerCase().includes(q)?'block':'none';
 });
+}
+
+function copyNumber(){
+let number='03219870098';
+if(navigator.clipboard && window.isSecureContext){
+navigator.clipboard.writeText(number).then(()=>{
+alert('EasyPaisa number copied!');
+}).catch(()=>alert('Please copy manually: '+number));
+}else{
+alert('EasyPaisa Number: '+number);
+}
+}
+
+function showFile(){
+let file=document.getElementById('proof').files[0];
+document.getElementById('fileName').textContent=
+file ? 'Selected: '+file.name : 'No screenshot selected';
+}
+
+async function submitProof(){
+let file=document.getElementById('proof').files[0];
+
+if(!file){
+alert('Please select your payment screenshot first.');
+return;
+}
+
+if(!file.type.startsWith('image/')){
+alert('Please select an image file.');
+return;
+}
+
+let message='Hello HASHIM CPM STORE! I have made my EasyPaisa payment. Please check my payment proof. Account Name: Muhammad Atiq.';
+
+try{
+if(navigator.canShare && navigator.canShare({files:[file]}) && navigator.share){
+await navigator.share({
+title:'Payment Proof',
+text:message,
+files:[file]
+});
+}else{
+window.location.href='https://wa.me/923325493714?text='+encodeURIComponent(message+' I will attach my payment screenshot here.');
+}
+}catch(error){
+if(error.name!=='AbortError'){
+window.location.href='https://wa.me/923325493714?text='+encodeURIComponent(message+' I will attach my payment screenshot here.');
+}
+}
 }
 </script>
 
